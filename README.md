@@ -1,6 +1,9 @@
 # A Universal Spectral Bound on Dual Stabilizer Polytopes and an Improved Purity Threshold for Multiqubit Magic
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24842285.svg)](https://doi.org/10.5281/zenodo.24842285)
+
 **Author:** Gaurang Kumar  
+**Zenodo Preprint:** Concept DOI [`10.5281/zenodo.24842285`](https://doi.org/10.5281/zenodo.24842285) (v1.0.0: [`10.5281/zenodo.24842286`](https://doi.org/10.5281/zenodo.24842286))  
 **Target Problem:** [Open Quantum Problem E29](https://openquantumproblems.com/sharp) / [QIQCOP Zoo `op_6d9a72b32070a900`](https://qiqc-op.com/problem/op_6d9a72b32070a900/) (Hilbert–Schmidt inradius and purity threshold of the multiqubit stabilizer polytope)
 
 ## Overview
@@ -11,10 +14,10 @@ its trace-one dual polytope, with $Q_d := \max_{A \in \Lambda_n} \operatorname{T
 
 Building on the Pauli-compression framework of Liu and Liu ([arXiv:2609.03944v2](https://arxiv.org/html/2609.03944v2), Sept. 2026), we establish:
 
-1. **Universal Telescoping Spectral Bound (Theorem 1):** For every $n \ge 2$ ($d = 2^n$) and every $A \in \Lambda_n$,
+1. **Universal Telescoping Spectral Bound (Theorem 2):** For every $n \ge 2$ ($d = 2^n$) and every $A \in \Lambda_n$,
    $$\lambda_{\max}(A) \le 1 + \frac{2(\sqrt{3} - 1)}{3}\left(1 - \frac{1}{d}\right) < \frac{1 + 2\sqrt{3}}{3} \approx 1.488034.$$
-2. **Sharp Capped Third-Moment Inequality (Theorem 2):** Exact closed-form upper bound $T_d^{\mathrm{cap}}(q, L)$ on $\operatorname{Tr}(A^3)$ subject to $\operatorname{Tr}(A) = 1$, $\operatorname{Tr}(A^2) = q$, and $\lambda_{\max}(A) \le L$.
-3. **Improved Universal Purity Threshold (Theorem 3):** Certified in exact rational arithmetic (`fractions.Fraction`) from $d = 8$ to $d = 2^{24}$ plus an analytical infinite-tail proof:
+2. **Sharp Capped Third-Moment Inequality (Theorem 3):** Exact closed-form upper bound $T_d^{\mathrm{cap}}(q, L)$ on $\operatorname{Tr}(A^3)$ subject to $\operatorname{Tr}(A) = 1$, $\operatorname{Tr}(A^2) = q$, and $\lambda_{\max}(A) \le L$.
+3. **Improved Universal Purity Threshold (Theorem 4):** Certified in exact rational arithmetic (`fractions.Fraction`) from $d = 8$ to $d = 2^{24}$ plus an analytical infinite-tail proof:
    - $Q_8 \le 2.0805997151$ (improving $67/32 = 2.093750$),
    - $Q_d < \frac{433717}{200000} = 2.168585$ for all $n \ge 1$ (improving $2.181847$),
    - Guaranteed magic-free purity threshold $\operatorname{Tr}(\rho^2) \le \frac{1}{d - a_\ast}$ with **$a_\ast = \frac{200000}{433717} \approx 0.46113018$** (improving $a_\ast = 0.45832734$ for every $n \ge 3$).
