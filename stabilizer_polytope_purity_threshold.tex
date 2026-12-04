@@ -1,0 +1,271 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[a4paper,margin=22mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{22,74,138}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  citecolor=primary,
+  urlcolor=primary,
+  pdftitle={A Universal Spectral Bound on Dual Stabilizer Polytopes and an Improved Purity Threshold for Multiqubit Magic}
+}
+
+\setlength{\parskip}{6pt plus 2pt minus 1pt}
+\setlength{\parindent}{0pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\STAB}{\operatorname{STAB}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\rin}{r_{\mathrm{in}}}
+\newcommand{\takeaway}[2]{%
+  \vspace{6pt}\noindent\colorbox{primary!8}{%
+    \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+      \vspace{4pt}\textbf{\color{primary}#1:}\hspace{0.5em}#2\vspace{4pt}%
+    }%
+  }\vspace{6pt}%
+}
+
+\title{\textbf{A Universal Spectral Bound on Dual Stabilizer Polytopes and an Improved Purity Threshold for Multiqubit Magic}}
+\author{Gaurang Kumar}
+\date{December 4, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For an $n$-qubit system of Hilbert-space dimension $d = 2^n$, let $\STAB_n$ be the stabilizer polytope and $\Lambda_n = \{A = A^\dagger : \Tr(A) = 1,\; \Tr(A\sigma) \ge 0\;\forall \sigma \in \mathcal{S}_n\}$ its trace-one dual polytope. Recently, Liu and Liu (\href{https://arxiv.org/html/2609.03944v2}{\texttt{arXiv:2609.03944v2}}, Sept.\ 2026) proved via Pauli compression that $Q_d := \max_{A \in \Lambda_n}\Tr(A^2) < 2.181847$, establishing that every $n$-qubit state with $\Tr(\rho^2) \le 1/(d - a_\ast)$ ($a_\ast = 0.458327\cdots$) is magic-free. Here we derive an elementary four-line Pauli-compression recursion for the maximal eigenvalue $L_d := \max_{A \in \Lambda_n}\lambda_{\max}(A)$, which telescopes in closed form to the dimension-independent spectral bound
+\[
+  \lambda_{\max}(A) \le 1 + \frac{2(\sqrt{3}-1)}{3}\left(1 - \frac{1}{d}\right) < \frac{1 + 2\sqrt{3}}{3} \approx 1.488034 \qquad (\forall\, d = 2^n \ge 4).
+\]
+Combining this spectral cap with a sharp constrained third-moment inequality for $\Tr(A^3)$ and an exact rational certificate through $d = 2^{24}$ plus an analytical tail bound, we strictly improve the universal purity threshold for all $n \ge 3$: we obtain $Q_8 \le 2.0805997151$ (down from $67/32 = 2.093750$) and
+\[
+  Q_d < \frac{433717}{200000} = 2.168585 \qquad (\forall\, n \ge 1),
+\]
+raising the guaranteed magic-free purity threshold to $\Tr(\rho^2) \le 1/(d - a_\ast)$ with $a_\ast = 200000/433717 \approx 0.46113018$, and proportionally sharpening the Hilbert--Schmidt inradius, magic typicality, and single-copy detection bounds.
+\end{abstract}
+
+\takeaway{Main Result}{Every $n$-qubit density operator $\rho$ ($d = 2^n$) satisfying $\Tr(\rho^2) \le \frac{1}{d - 0.461130}$ lies inside $\STAB_n$ and is therefore magic-free, improving the September 2026 bound $a_\ast = 0.458327$ across all $n \ge 3$ via an exact telescoping spectral bound on $\Lambda_n$.}
+
+\section{Introduction and Problem Statement}
+
+In the resource theory of quantum magic (nonstabilizerness), the set of free states for $n$ qubits ($d = 2^n$) is the stabilizer polytope $\STAB_n := \conv(\mathcal{S}_n)$, where $\mathcal{S}_n$ denotes the finite set of pure $n$-qubit stabilizer-state projectors. Determining the largest Hilbert--Schmidt ball around the maximally mixed state $\mathbb{I}/d$ contained in $\STAB_n$---equivalently, the largest purity threshold $p^\ast(n)$ such that $\Tr(\rho^2) \le p^\ast(n) \implies \rho \in \STAB_n$---is an active open problem in quantum information theory (\href{https://qiqc-op.com/problem/op_6d9a72b32070a900/}{QIQCOP Zoo \texttt{op\_6d9a72b32070a900}}; \href{https://openquantumproblems.com/sharp}{Open Quantum Problem E29}).
+
+Using the Triangle Criterion, Liu \emph{et al.}~\cite{Liu2026Triangle} constructed magic states arbitrarily close to purity $1/(d - 1/2)$ and conjectured that $p^\ast(n) = 1/(d - 1/2)$ is exact for all $n \ge 1$ (see also~\cite{Zurel2026}). In polar coordinates, let $K_n := \STAB_n - \mathbb{I}/d$ and define the trace-one stabilizer-positive polytope
+\begin{equation}
+  \Lambda_n := \left\{ A = A^\dagger \in \mathbb{C}^{d \times d} : \Tr(A) = 1,\; \Tr(A\sigma) \ge 0\;\;\forall\,\sigma \in \mathcal{S}_n \right\},
+  \qquad Q_d := \max_{A \in \Lambda_n} \Tr(A^2).
+\end{equation}
+As established in~\cite{LiuLiu2026}, the Hilbert--Schmidt inradius $\rin(K_n)$ and purity threshold satisfy
+\begin{equation}
+  \rin(K_n) = \frac{1}{\sqrt{d(d Q_d - 1)}}, \qquad p^\ast(n) = \frac{1}{d - 1/Q_d}.
+\end{equation}
+The conjecture $p^\ast(n) = 1/(d - 1/2)$ is thus equivalent to $Q_d = 2$ for all $d = 2^n$, which is known to hold for $n = 1, 2$~\cite{Reichardt2009,Okay2021}. Recently, Liu and Liu~\cite{LiuLiu2026} introduced a Pauli-compression recursion that bounds $Q_d$ from $Q_{d/2}$ via an unconstrained third-moment inequality $\Tr(A^3) \le T_d(q)$, obtaining $Q_8 \le 67/32 = 2.093750$ and $Q_d < 2.181847$ ($a_\ast = 0.458327\cdots$) for all $n \ge 1$.
+
+A key source of slack in~\cite{LiuLiu2026} is that the unconstrained maximizer of $\Tr(A^3)$ at fixed $\Tr(A) = 1$ and $\Tr(A^2) = q$ places a single eigenvalue at $\lambda_1^{\mathrm{unc}}(d,q) = \frac{1}{d} + \sqrt{\frac{d-1}{d}(q - \frac{1}{d})}$, ignoring spectral constraints imposed by membership in $\Lambda_n$. Here we close part of this gap by proving an exact telescoping upper bound on $\lambda_{\max}(A)$ over $\Lambda_n$ for all $n \ge 2$ and coupling it with a sharp capped third-moment inequality.
+
+\section{Exact Two-Qubit Spectral Base Case}
+
+\begin{proposition}[Two-qubit base case]\label{prop:base}
+For all $A \in \Lambda_2$ ($d = 4$),
+\[
+  Q_4 = \max_{A \in \Lambda_2} \Tr(A^2) = 2, \qquad L_4 := \max_{A \in \Lambda_2} \lambda_{\max}(A) = \frac{1 + \sqrt{3}}{2} \approx 1.3660254038.
+\]
+\end{proposition}
+
+\begin{proof}
+Both $A \mapsto \Tr(A^2)$ and $A \mapsto \lambda_{\max}(A)$ are convex and Clifford-invariant functions on the compact convex polytope $\Lambda_2$, so their maxima are attained at the extreme points of $\Lambda_2$. By the exhaustive facet enumeration of $\STAB_2$~\cite{Reichardt2009,Okay2021,Junior2025}, $\Lambda_2$ has $22{,}320$ vertices partitioned into $8$ Clifford orbits (Table~1 of~\cite{Junior2025}). Direct evaluation of each representative $A_r$ (verified in the companion script \texttt{verify\_purity\_threshold.py} against all $60$ pure two-qubit stabilizer states) gives Table~\ref{tab:orbits}, showing that Orbit~1 attains both maxima uniquely with $\Tr(A_1^2) = 2$ and $\lambda_{\max}(A_1) = (1 + \sqrt{3})/2$, while all remaining $7$ orbits satisfy $\Tr(A_r^2) \le 1.5$ and $\lambda_{\max}(A_r) \le 1.161438$.
+\end{proof}
+
+\begin{table}[!htbp]
+\centering
+\caption{Exact invariants of all $8$ Clifford-inequivalent vertex orbits of $\Lambda_2$ (from Table~1 of~\cite{Junior2025}).}
+\label{tab:orbits}
+\begin{tabularx}{\linewidth}{cXXXX}
+\toprule
+Orbit $r$ & $\Tr(A_r^2)$ & $\Tr(A_r^3)$ & $\lambda_{\max}(A_r)$ & $\lambda_{\min}(A_r)$ \\
+\midrule
+1 & $\mathbf{2.000000}$ & $\mathbf{2.500000}$ & $\mathbf{1.3660254038}$ & $-0.3660254038$ \\
+2 & $1.500000$ & $1.000000$ & $0.8090169944$ & $-0.3090169944$ \\
+3 & $1.375000$ & $1.468750$ & $1.1379833431$ & $-0.2049706412$ \\
+4 & $1.250000$ & $1.187500$ & $1.0556858265$ & $-0.2021324359$ \\
+5 & $1.375000$ & $1.562500$ & $1.1614378278$ & $-0.1614378278$ \\
+6 & $0.875000$ & $0.531250$ & $0.7255282581$ & $-0.2255282581$ \\
+7 & $1.333333$ & $1.500000$ & $1.1454972244$ & $-0.1454972244$ \\
+8 & $1.343750$ & $1.527344$ & $1.1519830684$ & $-0.0929660740$ \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Universal Telescoping Spectral Bound on $\Lambda_n$}
+
+\begin{theorem}[Universal eigenvalue bound on $\Lambda_n$]\label{thm:lmax}
+Let $L_d := \max_{A \in \Lambda_n} \lambda_{\max}(A)$ for $d = 2^n$. For every $n \ge 2$,
+\begin{equation}\label{eq:lmax_rec}
+  (d - 2) L_d + 1 \le (d - 1) L_{d/2},
+\end{equation}
+and consequently, for all $n \ge 2$ ($d = 2^n$),
+\begin{equation}\label{eq:lmax_closed}
+  L_d \le 1 + \frac{2(\sqrt{3} - 1)}{3}\left(1 - \frac{1}{d}\right) < \frac{1 + 2\sqrt{3}}{3} \approx 1.48803387.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix $A \in \Lambda_n$ and let $|\psi\rangle \in \mathbb{C}^d$ be a unit eigenvector of $A$ with eigenvalue $\lambda_1 = \lambda_{\max}(A)$. For each non-identity Hermitian Pauli operator $P \in \mathcal{P}_n \setminus \{\mathbb{I}\}$, define $\Pi_\pm := (\mathbb{I} \pm P)/2$, $p_\pm := \Tr(\Pi_\pm A)$, $m_P := \langle\psi|P|\psi\rangle$, and $r_\pm := \langle\psi|\Pi_\pm|\psi\rangle = (1 \pm m_P)/2 \ge 0$. Choose Clifford isometries $V_\pm : \mathbb{C}^{d/2} \to \Ran(\Pi_\pm)$ with $V_\pm V_\pm^\dagger = \Pi_\pm$ and set $B_\pm := V_\pm^\dagger A V_\pm$. As proved in Appendix~A of~\cite{LiuLiu2026}, $p_\pm \ge 0$, $B_\pm / p_\pm \in \Lambda_{n-1}$ whenever $p_\pm > 0$, and $B_\pm = 0$ whenever $p_\pm = 0$. In either case, $B_\pm \preceq L_{d/2}\, p_\pm \mathbb{I}_{d/2}$, so $\Pi_\pm A \Pi_\pm \preceq L_{d/2}\, p_\pm \Pi_\pm$. Taking the expectation value in $|\psi\rangle$ yields
+\[
+  a_\pm := \langle\psi|\Pi_\pm A \Pi_\pm|\psi\rangle \le L_{d/2}\, p_\pm r_\pm.
+\]
+Weighting the $+$ inequality by $r_- \ge 0$ and the $-$ inequality by $r_+ \ge 0$, and using $p_+ + p_- = \Tr(A) = 1$, gives
+\begin{equation}\label{eq:weighted_eig}
+  r_- a_+ + r_+ a_- \le L_{d/2}\, r_+ r_- (p_+ + p_-) = \frac{L_{d/2}}{4}(1 - m_P^2).
+\end{equation}
+Since $A|\psi\rangle = \lambda_1|\psi\rangle$, we have $\langle\psi|PA|\psi\rangle = \langle\psi|AP|\psi\rangle = \lambda_1 m_P$, whence
+\[
+  a_\pm = \frac{1}{4}\Big(\lambda_1 + \langle\psi|PAP|\psi\rangle \pm 2\lambda_1 m_P\Big),
+  \qquad
+  r_- a_+ + r_+ a_- = \frac{1}{4}\Big(\lambda_1 + \langle\psi|PAP|\psi\rangle - 2\lambda_1 m_P^2\Big).
+\]
+Multiplying~\eqref{eq:weighted_eig} by $4$ and summing over all $d^2 - 1$ operators $P \in \mathcal{P}_n \setminus \{\mathbb{I}\}$, using $\sum_{P \ne \mathbb{I}} m_P^2 = d - 1$ and the Pauli twirl $\sum_{P \ne \mathbb{I}} \langle\psi|PAP|\psi\rangle = d\Tr(A) - \langle\psi|A|\psi\rangle = d - \lambda_1$, we obtain
+\[
+  (d^2 - 1)\lambda_1 + (d - \lambda_1) - 2(d - 1)\lambda_1 \le L_{d/2}\big((d^2 - 1) - (d - 1)\big),
+\]
+which simplifies to $(d^2 - 2d)\lambda_1 + d \le L_{d/2}(d^2 - d)$. Dividing by $d$ yields~\eqref{eq:lmax_rec}. Subtracting $d - 2$ from both sides of~\eqref{eq:lmax_rec} gives
+\[
+  L_d - 1 \le \frac{d - 1}{d - 2}(L_{d/2} - 1).
+\]
+Iterating from $d_0 = 4$ with $L_4 - 1 = (\sqrt{3} - 1)/2$ (Proposition~\ref{prop:base}) and observing that $2^k - 2 = 2(2^{k-1} - 1)$ telescopes the product identically:
+\[
+  L_{2^n} - 1 \le \frac{\sqrt{3} - 1}{2}\prod_{k=3}^{n}\frac{2^k - 1}{2(2^{k-1} - 1)}
+  = \frac{\sqrt{3} - 1}{2}\cdot\frac{2^n - 1}{3 \cdot 2^{n-2}}
+  = \frac{2(\sqrt{3} - 1)}{3}\left(1 - \frac{1}{2^n}\right),
+\]
+establishing~\eqref{eq:lmax_closed}.
+\end{proof}
+
+\section{Sharp Capped Third-Moment Spectral Inequality}
+
+\begin{theorem}[Capped third-moment bound]\label{thm:capped_t3}
+Let $d \ge 4$, $q > 1/d$, and $L > 0$ satisfy $q < 2L^2$ and $L < \frac{1}{d} + \sqrt{\frac{d-1}{d}(q - \frac{1}{d})}$. Set $s_1 := 1 - L$, $s_2 := q - L^2$, and suppose $s_2 > s_1^2/(d - 1)$ and $\frac{s_1}{d-1} + \sqrt{\frac{d-2}{d-1}(s_2 - \frac{s_1^2}{d-1})} \le L$. Then every $d \times d$ Hermitian matrix $A$ with $\Tr(A) = 1$, $\Tr(A^2) = q$, and $\lambda_{\max}(A) \le L$ satisfies
+\begin{equation}\label{eq:Tcap}
+  \Tr(A^3) \le T_d^{\mathrm{cap}}(q, L) := L^3 + \frac{3 s_1 s_2}{d - 1} - \frac{2 s_1^3}{(d - 1)^2} + \frac{d - 3}{\sqrt{(d - 1)(d - 2)}}\left(s_2 - \frac{s_1^2}{d - 1}\right)^{3/2}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We maximize $f(\lambda) = \sum_{i=1}^d \lambda_i^3$ over the compact feasible set $\Omega = \{\lambda \in (-\infty, L]^d : \sum \lambda_i = 1,\; \sum \lambda_i^2 = q\}$. Let $\lambda^\ast \in \Omega$ be a global maximizer, and let $I_A = \{i : \lambda_i^\ast = L\}$ (of size $k$) and $I_F = \{i : \lambda_i^\ast < L\}$ (of size $m = d - k$). Since $q < 2L^2$, we must have $k \le 1$.
+
+If $k = 0$, every constraint $\lambda_i \le L$ is inactive, so $\lambda^\ast$ is a local maximizer on $\{\sum \lambda_i = 1, \sum \lambda_i^2 = q\}$. On any strictly inactive set $I_F$ of size $m \ge 3$, the Lagrangian $\mathcal{L}(\lambda) = \sum_{i \in I_F} \lambda_i^3 - \beta \sum_{i \in I_F} \lambda_i^2 - \alpha \sum_{i \in I_F} \lambda_i$ gives stationarity $3(\lambda_i^\ast)^2 - 2\beta \lambda_i^\ast - \alpha = 0$ for all $i \in I_F$. Hence the coordinates in $I_F$ take at most two distinct values $u > v$, satisfying $u + v = 2\beta/3$ by Vieta's relations. If $u$ occurs at least twice in $I_F$ (say at indices $1, 2 \in I_F$), the nonzero tangent vector $w = e_1 - e_2$ satisfies $\sum w_i = 0$ and $\sum 2\lambda_i^\ast w_i = 0$, while
+\[
+  w^T \nabla^2 \mathcal{L}(\lambda^\ast) w = 2(6u - 2\beta) = 2\big(6u - 3(u + v)\big) = 6(u - v) > 0,
+\]
+contradicting the second-order necessary condition for a local maximum. Thus $u$ occurs at most once in $I_F$.
+
+For $k = 0$ ($m = d$), this forces $\lambda_1^\ast = \frac{1}{d} + \sqrt{\frac{d-1}{d}(q - \frac{1}{d})} > L$, contradicting $\lambda^\ast \in \Omega$. Therefore $k = 1$ is uniquely forced, leaving $m = d - 1$ coordinates in $I_F$ with $\sum_{i \in I_F} \lambda_i^\ast = s_1$ and $\sum_{i \in I_F} (\lambda_i^\ast)^2 = s_2$. By the same KKT and second-order curvature argument, $I_F$ consists of one coordinate $u = \frac{s_1}{m} + \sqrt{\frac{m-1}{m}(s_2 - \frac{s_1^2}{m})} \le L$ and $m - 1 = d - 2$ coordinates equal to $v = \frac{s_1}{m} - \sqrt{\frac{1}{m(m-1)}(s_2 - \frac{s_1^2}{m})}$. Evaluating $L^3 + u^3 + (m - 1)v^3$ yields~\eqref{eq:Tcap}.
+\end{proof}
+
+\section{Improved Universal Purity Threshold and Exact Certification}
+
+\begin{theorem}[Improved purity threshold and inradius bounds]\label{thm:main}
+Define $B := \frac{433717}{200000} = 2.168585$ and $a_\ast := B^{-1} = \frac{200000}{433717} = 0.461130184\cdots$. Then for every $n \ge 1$ ($d = 2^n$),
+\begin{equation}
+  Q_d < B, \qquad \text{with } Q_8 \le 2.0805997151.
+\end{equation}
+Consequently, every $n$-qubit density operator $\rho$ satisfying
+\begin{equation}
+  \Tr(\rho^2) \le \frac{1}{d - a_\ast}
+\end{equation}
+belongs to $\STAB_n$, and the centered stabilizer polytope $K_n = \STAB_n - \mathbb{I}/d$ satisfies
+\begin{equation}
+  \sqrt{\frac{a_\ast}{d(d - a_\ast)}} \le \rin(K_n) \le \sqrt{\frac{0.5}{d(d - 0.5)}}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+From Appendix~A of~\cite{LiuLiu2026}, any $A \in \Lambda_n$ with $q = \Tr(A^2)$ and $t = \Tr(A^3)$ satisfies the Pauli-compression inequality $d(q - U) + Uq + 1 - 2t \le 0$ whenever $Q_{d/2} \le U$. At $d = 8$, we start from $U = Q_4 = 2$ and the certified rational upper bound $L_4 < \widehat{L}_4 := 1.366025404$ (verified strictly by $(2\widehat{L}_4 - 1)^2 > 3$ in exact rational arithmetic). Theorem~\ref{thm:lmax} yields
+\[
+  L_8 \le \widehat{L}_8 := 1 + \frac{7}{6}(\widehat{L}_4 - 1) = 1.427029638.
+\]
+Define $H_{d,U}^{\mathrm{cap}}(x) := d(x - U) + Ux + 1 - 2 T_d^{\mathrm{cap}}(x, \widehat{L}_d)$ on the region where the cap is active. Since $\frac{d}{dx} T_d^{\mathrm{cap}}(x, \widehat{L}_d) = \frac{3(1-\widehat{L}_d)}{d-1} + \frac{3(d-3)}{2\sqrt{(d-1)(d-2)}}\sqrt{x - \widehat{L}_d^2 - \frac{(1-\widehat{L}_d)^2}{d-1}} < \frac{3}{2}\sqrt{d}$ for $x \le d$, we have $(H_{d,U}^{\mathrm{cap}})'(x) > d + 2 - 3\sqrt{d} > 0$ for all $d \ge 8$. Moreover, $T_d^{\mathrm{cap}}(x, \widehat{L}_d) \le T_d(x)$ whenever the cap is active, and $H_{d,U}(x) := d(x - U) + Ux + 1 - 2 T_d(x)$ is strictly increasing on $[U, d]$~\cite{LiuLiu2026}. Thus any rational $V \ge U$ satisfying $H_{d,U}^{\mathrm{cap}}(V) \ge 0$ (when the cap is active) or $H_{d,U}(V) \ge 0$ certifies $Q_d \le V$ via a single exact rational squaring inequality.
+
+Running this exact rational certification in Python's \texttt{fractions.Fraction} (\texttt{verify\_purity\_threshold.py}) from $d = 8$ to $D = 2^{24}$ yields the certified sequence summarized in Table~\ref{tab:bounds}, ending at $U_{2^{24}} = 2.1685842388$.
+
+For the infinite tail ($d > 2^{24}$), set $B = \frac{433717}{200000}$ and $C = \frac{21}{20} = 1.05$. Direct rational arithmetic confirms
+\[
+  (C + 2B + 1)^2 > 4B^3 \quad\Longrightarrow\quad C + 2B + 1 - 2B^{3/2} > 0,
+\]
+and $B - U_{2^{24}} = 7.612 \times 10^{-7} > C / 2^{24} = 6.258 \times 10^{-8}$. By the tail-induction argument of~\cite{LiuLiu2026} (Appendix~A, Eq.~(26)), each subsequent dimension doubling increases the bound by at most $C/d$, so the total tail increment is bounded by $\sum_{j=1}^\infty C/(2^j D) = C/D < B - U_D$. Hence $Q_d < B$ for every $d = 2^n$. Polar duality $\rin(K_n) = 1/\sqrt{d(d Q_d - 1)}$ completes the proof.
+\end{proof}
+
+\begin{table}[!htbp]
+\centering
+\caption{Comparison of certified upper bounds on $Q_d$ between Liu \& Liu~\cite{LiuLiu2026} and Theorem~\ref{thm:main}.}
+\label{tab:bounds}
+\begin{tabularx}{\linewidth}{lXXX}
+\toprule
+Dimension $d = 2^n$ & Liu \& Liu (Sept.\ 2026) & This work (certified) & Regime \\
+\midrule
+$d = 8$ ($n=3$) & $2.0937500000$ & $\mathbf{2.0805997151}$ & Capped ($L_8$) \\
+$d = 16$ ($n=4$) & $2.1384308340$ & $\mathbf{2.1252272904}$ & Uncapped \\
+$d = 32$ ($n=5$) & $2.1602890620$ & $\mathbf{2.1470567190}$ & Uncapped \\
+$d = 64$ ($n=6$) & $2.1711045600$ & $\mathbf{2.1578573194}$ & Uncapped \\
+$d = 256$ ($n=8$) & $2.1791679670$ & $\mathbf{2.1659093458}$ & Uncapped \\
+$d = 2^{24}$ ($n=24$) & $2.1818466890$ & $\mathbf{2.1685842388}$ & Uncapped \\
+All $n \ge 1$ ($d \to \infty$) & $2.181847$ ($a_\ast = 0.458327$) & $\mathbf{2.168585}$ ($\mathbf{a_\ast = 0.461130}$) & Infinite tail \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{corollary}[Downstream geometric consequences]
+Substituting $a_\ast = 200000/433717 \approx 0.46113018$ into Appendices~C and~D of~\cite{LiuLiu2026} immediately sharpens the upper bound on the magic typicality transition scale for random induced states $\pi_{d,k}$ to $k_\star(d) \le \frac{d(d - a_\ast)}{a_\ast}$ and strengthens the single-copy linear magic-detection lower bound to $M \ge p_0 a_\ast \frac{dk + 1}{d - a_\ast}$.
+\end{corollary}
+
+\begin{thebibliography}{9}
+
+\bibitem{Liu2026Triangle}
+Z.~Liu, T.~Haug, Q.~Ye, Z.-W.~Liu, and I.~Roth,
+\emph{Triangle Criterion: A Mixed-State Magic Criterion with Applications in Distillation and Detection},
+PRX Quantum \textbf{7}, 033016 (2026),
+\href{https://link.aps.org/doi/10.1103/rcpf-8nh9}{\texttt{doi:10.1103/rcpf-8nh9}}.
+
+\bibitem{Zurel2026}
+M.~Zurel and J.~Davis,
+\emph{Basis-independent stabilizerness and maximally noisy magic states},
+\href{https://arxiv.org/pdf/2602.22336}{\texttt{arXiv:2602.22336}} (2026).
+
+\bibitem{LiuLiu2026}
+Z.~Liu and Z.-W.~Liu,
+\emph{On the geometry and typicality of quantum magic},
+\href{https://arxiv.org/html/2609.03944v2}{\texttt{arXiv:2609.03944v2}} (2026).
+
+\bibitem{Reichardt2009}
+B.~W.~Reichardt,
+\emph{Quantum universality by state distillation},
+Quantum Inf.\ Comput.\ \textbf{9}, 1030 (2009).
+
+\bibitem{Okay2021}
+C.~Okay, M.~Zurel, and R.~Raussendorf,
+\emph{On the extremal points of the $\Lambda$-polytopes and classical simulation of quantum computation with magic states},
+Quantum Inf.\ Comput.\ \textbf{21}, 1091--1110 (2021),
+\href{https://arxiv.org/html/2104.05822v1}{\texttt{arXiv:2104.05822v1}}.
+
+\bibitem{Junior2025}
+A.~B.~P.~Junior, S.~Zamora, R.~A.~Mac\^edo, T.~S.~Sarubi, J.~M.~Varela, G.~W.~C.~Rocha, D.~A.~Moreira, and R.~Chaves,
+\emph{Geometric Analysis of the Stabilizer Polytope for Few-Qubit Systems},
+\href{https://arxiv.org/html/2504.12518v1}{\texttt{arXiv:2504.12518v1}} (2025).
+
+\end{thebibliography}
+
+\end{document}

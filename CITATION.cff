@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this manuscript or exact-rational verification certificate, please cite it as below."
+title: "A Universal Spectral Bound on Dual Stabilizer Polytopes and an Improved Purity Threshold for Multiqubit Magic"
+authors:
+  - family-names: "Kumar"
+    given-names: "Gaurang"
+date-released: "2026-12-04"
+version: "1.0.0"
+license: "MIT"
+repository-code: "https://github.com/hapybeing/stabilizer-polytope-purity-threshold"
+keywords:
+  - quantum magic
+  - stabilizer polytope
+  - Hilbert-Schmidt inradius
+  - purity threshold
+  - nonstabilizerness
